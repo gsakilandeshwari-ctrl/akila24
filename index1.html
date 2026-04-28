@@ -1,0 +1,2176 @@
+ <!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EquiMind AI – AI That Thinks Fair</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+  <!-- ═══════════ TOAST ═══════════ -->
+  <div class="toast" id="toast"><span id="t-ic">✅</span><span id="t-msg">Done</span></div>
+
+  <!-- ═══════════ WHATSAPP PREVIEW MODAL ═══════════ -->
+  <div class="wa-modal-ov" id="wa-modal">
+    <div style="display:flex;flex-direction:column;align-items:center">
+      <div class="wa-phone">
+        <!-- Header -->
+        <div class="wa-header">
+          <span class="wa-back" onclick="closeWA()">←</span>
+          <div class="wa-avatar" id="wa-av">👤</div>
+          <div class="wa-contact-info">
+            <div class="wa-contact-name" id="wa-name">Ravi Kumar</div>
+            <div class="wa-contact-status" id="wa-phone-num">+91 98765 43210</div>
+          </div>
+          <div class="wa-actions">📞 ⋮</div>
+        </div>
+        <!-- Chat body -->
+        <div class="wa-body" id="wa-body">
+          <div class="wa-date-chip" id="wa-date">Today</div>
+          <!-- Typing indicator -->
+          <div class="wa-typing" id="wa-typing">
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          </div>
+          <!-- Sent message bubble -->
+          <div class="wa-bubble sent" id="wa-bubble" style="display:none">
+            <div id="wa-msg-text"></div>
+            <div class="wa-meta">
+              <span class="wa-time" id="wa-msg-time">12:00</span>
+              <span class="wa-ticks">✓✓</span>
+            </div>
+          </div>
+          <!-- Delivery status -->
+          <div class="wa-bubble recv" id="wa-delivered" style="display:none;font-size:.72rem;color:#7a7e8a">
+            <span id="wa-status-text">Message delivered ✅</span>
+          </div>
+        </div>
+        <!-- Fake input bar -->
+        <div class="wa-input-bar">
+          <div class="wa-inp-fake">Type a message…</div>
+          <button class="wa-send-btn">➤</button>
+        </div>
+      </div>
+      <div class="wa-close-wrap">
+        <button class="wa-close-btn" onclick="closeWA()">✕ Close Preview</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+     LANDING PAGE
+═══════════════════════════════════════════ -->
+  <div id="pg-landing" class="page active">
+
+    <nav class="l-nav" id="lnav">
+      <div class="nav-logo" onclick="openLogin()"><span class="nav-dot"></span>EquiMind AI</div>
+      <ul class="nav-links">
+        <li><a href="#sec-ind">Industries</a></li>
+        <li><a href="#sec-feat">Features</a></li>
+        <li><a href="#sec-cta">Get Started</a></li>
+        <button class="btn-nav" onclick="openClientLogin()">Client Portal</button>
+        <button class="btn-nav" onclick="openLogin()">Admin Login</button>
+      </ul>
+    </nav>
+
+    <!-- HERO -->
+    <div class="hero">
+      <div class="hblob hb1"></div>
+      <div class="hblob hb2"></div>
+      <div class="hblob hb3"></div>
+      <div class="hero-l">
+        <div class="badge"><span class="bdot"></span>Fairness-First AI Platform · 2025</div>
+        <h1><span class="h1u">AI That</span><span class="h1g">Thinks Fair.</span>Decides Clear.</h1>
+        <p class="hero-sub">Enterprise decision intelligence across Banking, HR & Healthcare — with built-in bias
+          detection, explainable outputs, and real-time fairness scoring.</p>
+        <div class="hero-btns">
+          <button class="btn-p" onclick="openLogin()"><span>Start Free Trial</span><svg width="14" height="14"
+              viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg></button>
+          <button class="btn-g" onclick="openClientLogin()">Client Portal</button>
+        </div>
+        <div class="hero-stats">
+          <div>
+            <div class="hstat-n">92<sup>%</sup></div>
+            <div class="hstat-l">Bias Reduction</div>
+          </div>
+          <div>
+            <div class="hstat-n">3</div>
+            <div class="hstat-l">Industries</div>
+          </div>
+          <div>
+            <div class="hstat-n">100<sup>%</sup></div>
+            <div class="hstat-l">Explainable AI</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-r">
+        <div class="preview-card">
+          <div class="pc-bar">
+            <div class="pcd"></div>
+            <div class="pcd"></div>
+            <div class="pcd"></div><span class="pct">EquiMind · SBI Bank</span>
+          </div>
+          <div class="pc-body">
+            <div class="pc3">
+              <div class="pcc">
+                <div class="pcv">1,248</div>
+                <div class="pcl">Records</div>
+              </div>
+              <div class="pcc">
+                <div class="pcv" style="color:var(--green)">78%</div>
+                <div class="pcl">Approved</div>
+              </div>
+              <div class="pcc">
+                <div class="pcv" style="color:var(--red)">22%</div>
+                <div class="pcl">Rejected</div>
+              </div>
+            </div>
+            <div class="pc-bars">
+              <div class="pb"></div>
+              <div class="pb"></div>
+              <div class="pb"></div>
+              <div class="pb"></div>
+              <div class="pb"></div>
+              <div class="pb"></div>
+              <div class="pb"></div>
+            </div>
+            <div class="pc2">
+              <div class="pcg">
+                <div class="pgl">Fairness Score</div>
+                <div class="pgtr">
+                  <div class="pgf pgf1"></div>
+                </div>
+                <div class="pgv" style="color:var(--green)">92/100</div>
+              </div>
+              <div class="pcg">
+                <div class="pgl">Bias Level</div>
+                <div class="pgtr">
+                  <div class="pgf pgf2"></div>
+                </div>
+                <div class="pgv" style="color:var(--red)">Low 8%</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TICKER -->
+    <div class="ticker-wrap">
+      <div class="ticker">
+        <span class="ti">🏦 Banking <b>Loan Decisions</b> — Fair</span><span class="ti">👨‍💼 HR <b>Bias-Free
+            Hiring</b></span><span class="ti">🏥 Healthcare <b>Smart Triage</b></span><span class="ti">⚖️ <b>Fairness
+            Score</b> Real-time</span><span class="ti">📱 <b>WhatsApp</b> Notifications</span><span class="ti">📊 Old vs
+          New <b>CSV Reports</b></span>
+        <span class="ti">🏦 Banking <b>Loan Decisions</b> — Fair</span><span class="ti">👨‍💼 HR <b>Bias-Free
+            Hiring</b></span><span class="ti">🏥 Healthcare <b>Smart Triage</b></span><span class="ti">⚖️ <b>Fairness
+            Score</b> Real-time</span><span class="ti">📱 <b>WhatsApp</b> Notifications</span><span class="ti">📊 Old vs
+          New <b>CSV Reports</b></span>
+      </div>
+    </div>
+
+    <!-- INDUSTRIES -->
+    <section class="lsec sec-ind" id="sec-ind">
+      <div class="stag">Core Industries</div>
+      <div class="stitle">Three Industries. One Fair Platform.</div>
+      <p class="ssub">Upload data, set rules, get transparent AI decisions with full explainability.</p>
+      <div class="ind-grid">
+        <div class="ind-card" onclick="loginTo('banking')">
+          <div class="ind-icon">🏦</div>
+          <div class="ind-name">Banking</div>
+          <p class="ind-desc">Intelligent loan decisions with explainable approvals and automated WhatsApp alerts.</p>
+          <ul class="ind-feats">
+            <li><span class="ifd"></span>CSV upload & AI analysis</li>
+            <li><span class="ifd"></span>Form + prompt rules</li>
+            <li><span class="ifd"></span>Explainable reasons</li>
+            <li><span class="ifd"></span>Bias comparison reports</li>
+          </ul>
+        </div>
+        <div class="ind-card" onclick="loginTo('hr')">
+          <div class="ind-icon">👨‍💼</div>
+          <div class="ind-name">Human Resources</div>
+          <p class="ind-desc">Smart hiring that ranks candidates fairly with AI improvement tips for all applicants.</p>
+          <ul class="ind-feats">
+            <li><span class="ifd"></span>Interview score analysis</li>
+            <li><span class="ifd"></span>Ranked candidate output</li>
+            <li><span class="ifd"></span>Built-in HR chatbot</li>
+            <li><span class="ifd"></span>Rejection improvement tips</li>
+          </ul>
+        </div>
+        <div class="ind-card" onclick="loginTo('healthcare')">
+          <div class="ind-icon">🏥</div>
+          <div class="ind-name">Healthcare</div>
+          <p class="ind-desc">Patient triage engine predicts severity and auto-assigns to specialist doctors.</p>
+          <ul class="ind-feats">
+            <li><span class="ifd"></span>Patient data analysis</li>
+            <li><span class="ifd"></span>Critical/Risk/Normal triage</li>
+            <li><span class="ifd"></span>Auto doctor assignment</li>
+            <li><span class="ifd"></span>Medical AI chatbot</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="lsec" id="sec-feat" style="background:var(--white)">
+      <div class="stag">Platform Features</div>
+      <div class="stitle">Everything for Fair AI Decisions.</div>
+      <div class="feat-grid">
+        <div class="fc"><span class="fe">⚖️</span>
+          <div class="ft">Fairness Score Gauge</div>
+          <p class="fd">0–100 real-time fairness scoring with group-level comparison charts.</p>
+        </div>
+        <div class="fc"><span class="fe">🔍</span>
+          <div class="ft">Explainability Panel</div>
+          <p class="fd">Every decision has plain-English reasons — why approved or rejected.</p>
+        </div>
+        <div class="fc"><span class="fe">📊</span>
+          <div class="ft">Old vs New CSV Reports</div>
+          <p class="fd">Upload historical data and compare to measure bias reduction across all industries.</p>
+        </div>
+        <div class="fc"><span class="fe">📱</span>
+          <div class="ft">WhatsApp Notifications</div>
+          <p class="fd">Instant WhatsApp-style messages on approval, rejection or flagging with reasons.</p>
+        </div>
+        <div class="fc"><span class="fe">🤖</span>
+          <div class="ft">AI Chatbot Assistants</div>
+          <p class="fd">Built-in chatbots for Banking, HR & Healthcare — instant intelligent answers.</p>
+        </div>
+        <div class="fc"><span class="fe">🚩</span>
+          <div class="ft">Auto Flag & Solve</div>
+          <p class="fd">Suspicious cases are automatically flagged with one-click auto-resolve options.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="l-cta" id="sec-cta">
+      <div class="ctablob"></div>
+      <div style="position:relative;z-index:2">
+        <div class="stag" style="justify-content:center">Get Started</div>
+        <div class="stitle" style="margin:0 auto 1rem;text-align:center">Ready to Make Fair Decisions?</div>
+        <p class="ssub" style="margin:0 auto 2rem;text-align:center">Join organizations using EquiMind AI to eliminate
+          bias and build trustworthy AI.</p>
+        <div class="cta-btns">
+          <button class="btn-p" onclick="openLogin()"><span>Access Dashboard</span><svg width="14" height="14"
+              viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg></button>
+          <a href="#sec-ind" class="btn-g">Explore Features</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="fi">
+        <div>
+          <div class="fl">⚖ EquiMind AI</div>
+          <div class="fsl">AI That Thinks Fair.</div>
+        </div>
+        <ul class="flinks">
+          <li><a href="#sec-ind">Industries</a></li>
+          <li><a href="#sec-feat">Features</a></li>
+          <li><a href="#" onclick="openLogin();return false">Login</a></li>
+        </ul>
+        <div class="fc2">© 2025 EquiMind AI · Gemini + Firebase</div>
+      </div>
+    </footer>
+  </div><!-- /landing -->
+
+  <!-- ═══════════════════════════════════════════
+     LOGIN MODAL
+═══════════════════════════════════════════ -->
+  <div class="modal-ov" id="modal">
+    <div class="modal">
+      <button class="mclose" onclick="closeLogin()">✕</button>
+      <div class="mlogo"><span class="nav-dot"></span>EquiMind AI</div>
+      <p class="msub">Sign in to your organization dashboard</p>
+      <div class="fg2">
+        <div class="fg"><label>First Name</label><input id="ln-name" type="text" placeholder="Akila"></div>
+        <div class="fg"><label>Last Name</label><input type="text" placeholder="Kumar"></div>
+      </div>
+      <div class="fg"><label>Email</label><input type="email" placeholder="admin@company.com"></div>
+      <div class="fg"><label>Password</label><input type="password" placeholder="••••••••"></div>
+      <div class="fg2">
+        <div class="fg"><label>Organization Type</label>
+          <select id="ln-type">
+            <option value="bank">Bank</option>
+            <option value="hr">Company (HR)</option>
+            <option value="hospital">Hospital</option>
+          </select>
+        </div>
+        <div class="fg"><label>Organization Name</label><input id="ln-org" type="text" placeholder="SBI / TCS / Apollo">
+        </div>
+      </div>
+      <button class="btn-login" onclick="doLogin()"><span>Access Dashboard →</span></button>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+     CLIENT LOGIN MODAL
+═══════════════════════════════════════════ -->
+  <div class="modal-ov" id="client-modal">
+    <div class="modal">
+      <button class="mclose" onclick="closeClientLogin()">✕</button>
+      <div class="mlogo"><span class="nav-dot"></span>EquiMind AI - Client Portal</div>
+      <p class="msub">Sign in to check your request status</p>
+      <div class="fg"><label>Full Name</label><input id="cl-name" type="text" placeholder="Ravi Kumar"></div>
+      <div class="fg"><label>Phone Number</label><input id="cl-phone" type="tel" placeholder="+91 98765 43210"></div>
+      <div class="fg"><label>Request Type</label>
+        <select id="cl-type">
+          <option value="">Select Type</option>
+          <option value="bank">Bank Loan Request</option>
+          <option value="hr">HR Application</option>
+          <option value="healthcare">Healthcare Request</option>
+        </select>
+      </div>
+      <button class="btn-login" onclick="doClientLogin()"><span>Login to Portal →</span></button>
+      <p class="msub" style="margin-top:1rem;text-align:center">Don't have an account? <button onclick="switchToClientSignup()" style="background:none;border:none;color:var(--blue);cursor:pointer;text-decoration:underline">Create one</button></p>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+     CLIENT SIGNUP MODAL
+═══════════════════════════════════════════ -->
+  <div class="modal-ov" id="client-signup-modal">
+    <div class="modal">
+      <button class="mclose" onclick="closeClientSignup()">✕</button>
+      <div class="mlogo"><span class="nav-dot"></span>Create Account</div>
+      <p class="msub">Sign up for the client portal</p>
+      <div class="fg"><label>Full Name</label><input id="cs-name" type="text" placeholder="Your Name"></div>
+      <div class="fg"><label>Phone Number</label><input id="cs-phone" type="tel" placeholder="+91 98765 43210"></div>
+      <div class="fg"><label>Request Type</label>
+        <select id="cs-type">
+          <option value="">Select Type</option>
+          <option value="bank">Bank Loan Request</option>
+          <option value="hr">HR Application</option>
+          <option value="healthcare">Healthcare Request</option>
+        </select>
+      </div>
+      <button class="btn-login" onclick="doClientSignup()"><span>Create Account →</span></button>
+      <p class="msub" style="margin-top:1rem;text-align:center">Already have an account? <button onclick="switchToClientLogin()" style="background:none;border:none;color:var(--blue);cursor:pointer;text-decoration:underline">Sign in</button></p>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+     DASHBOARD
+═══════════════════════════════════════════ -->
+  <div id="pg-dashboard" class="page">
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+      <div class="sb-logo"><span class="nav-dot"></span><span class="sb-logo-t">EquiMind AI</span></div>
+      <nav class="sb-nav">
+        <div class="sb-sec">Overview</div>
+        <button class="sb-item act" onclick="showP('overview')"><span class="sb-icon">📊</span>Dashboard</button>
+        <div class="sb-sec">Modules</div>
+        <button class="sb-item mod-bank" onclick="showP('banking')"><span class="sb-icon">🏦</span>Banking</button>
+        <button class="sb-item mod-bank" onclick="showP('bank-client')"><span class="sb-icon">📋</span>Bank
+          Requests</button>
+        <button class="sb-item mod-hr" onclick="showP('hr')"><span class="sb-icon">👨‍💼</span>HR Hiring</button>
+        <button class="sb-item mod-hr" onclick="showP('hr-client')"><span class="sb-icon">📋</span>HR Requests</button>
+        <button class="sb-item mod-health" onclick="showP('healthcare')"><span
+            class="sb-icon">🏥</span>Healthcare</button>
+        <button class="sb-item mod-health" onclick="showP('health-client')"><span class="sb-icon">📋</span>Health
+          Requests</button>
+        <div class="sb-sec">Analytics</div>
+        <button class="sb-item" onclick="showP('bias')"><span class="sb-icon">⚖️</span>Bias Analytics<span
+            class="sb-badge">3</span></button>
+        <button class="sb-item" onclick="showP('history')"><span class="sb-icon">📜</span>History</button>
+        <button class="sb-item" onclick="showP('notifications')"><span class="sb-icon">🔔</span>Notifications<span
+            class="sb-badge">5</span></button>
+        <div class="sb-sec">Configuration</div>
+        <button class="sb-item" onclick="showP('settings')"><span class="sb-icon">⚙️</span>Settings</button>
+      </nav>
+      <div class="sb-foot">
+        <div class="sb-org">
+          <div class="sb-av" id="sb-av">A</div>
+          <div>
+            <div class="sb-uname" id="sb-uname">Admin</div>
+            <div class="sb-urole" id="sb-urole">Bank · SBI</div>
+          </div>
+        </div>
+        <button class="sb-logout" onclick="doLogout()">← Back to Landing</button>
+      </div>
+    </div>
+
+    <!-- MAIN -->
+    <div class="main">
+      <div class="topbar">
+        <div class="tb-t" id="tb-title">Dashboard Overview</div>
+        <div class="tb-r">
+          <div class="tb-search">🔍 Search...</div>
+          <div class="tb-notif">🔔<span class="nb"></span></div>
+          <div class="tb-org" id="tb-org">SBI Bank</div>
+        </div>
+      </div>
+
+      <div class="content">
+
+        <!-- ══════════ OVERVIEW ══════════ -->
+        <div class="panel act" id="panel-overview">
+          <div class="pg-head">
+            <div class="pg-tag">Overview</div>
+            <div class="pg-title">Dashboard</div>
+          </div>
+          <div class="kpi-row">
+            <div class="kpi">
+              <div class="kpi-ic">📁</div>
+              <div class="kpi-v">3,284</div>
+              <div class="kpi-l">Total Records</div><span class="kpi-tr up">↑ 12%</span>
+            </div>
+            <div class="kpi">
+              <div class="kpi-ic">✅</div>
+              <div class="kpi-v">78%</div>
+              <div class="kpi-l">Approved Rate</div><span class="kpi-tr up">↑ 4%</span>
+            </div>
+            <div class="kpi">
+              <div class="kpi-ic">❌</div>
+              <div class="kpi-v">19%</div>
+              <div class="kpi-l">Rejected Rate</div><span class="kpi-tr dn">↓ 3%</span>
+            </div>
+            <div class="kpi">
+              <div class="kpi-ic">⚖️</div>
+              <div class="kpi-v">92</div>
+              <div class="kpi-l">Fairness Score</div><span class="kpi-tr up">↑ 8pts</span>
+            </div>
+          </div>
+          <div class="g32" style="margin-bottom:1.2rem">
+            <div class="card">
+              <div class="card-h">
+                <div>
+                  <div class="card-t">Decision Trend — Last 7 Days</div>
+                  <div class="card-sub">All modules combined</div>
+                </div><span class="pill pill-green">Live</span>
+              </div>
+              <div class="card-body">
+                <div class="bar-chart">
+                  <div class="bch">
+                    <div class="bc-v">182</div>
+                    <div class="bc-b" style="height:72px;background:var(--green);animation-delay:.1s"></div>
+                    <div class="bc-l">Mon</div>
+                  </div>
+                  <div class="bch">
+                    <div class="bc-v">215</div>
+                    <div class="bc-b" style="height:88px;background:var(--green);animation-delay:.2s"></div>
+                    <div class="bc-l">Tue</div>
+                  </div>
+                  <div class="bch">
+                    <div class="bc-v">96</div>
+                    <div class="bc-b" style="height:38px;background:rgba(26,107,74,.3);animation-delay:.3s"></div>
+                    <div class="bc-l">Wed</div>
+                  </div>
+                  <div class="bch">
+                    <div class="bc-v">235</div>
+                    <div class="bc-b" style="height:96px;background:var(--green);animation-delay:.4s"></div>
+                    <div class="bc-l">Thu</div>
+                  </div>
+                  <div class="bch">
+                    <div class="bc-v">180</div>
+                    <div class="bc-b" style="height:72px;background:var(--green);animation-delay:.5s"></div>
+                    <div class="bc-l">Fri</div>
+                  </div>
+                  <div class="bch">
+                    <div class="bc-v">148</div>
+                    <div class="bc-b" style="height:58px;background:rgba(26,107,74,.3);animation-delay:.6s"></div>
+                    <div class="bc-l">Sat</div>
+                  </div>
+                  <div class="bch">
+                    <div class="bc-v">200</div>
+                    <div class="bc-b" style="height:82px;background:var(--green);animation-delay:.7s"></div>
+                    <div class="bc-l">Sun</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-h">
+                <div class="card-t">Outcome Split</div>
+              </div>
+              <div class="card-body">
+                <div class="donut-wrap">
+                  <div class="donut">
+                    <svg viewBox="0 0 36 36" width="110" height="110">
+                      <circle cx="18" cy="18" r="15.9" fill="none" stroke="rgba(11,15,26,.07)" stroke-width="3.2" />
+                      <circle cx="18" cy="18" r="15.9" fill="none" stroke="var(--green)" stroke-width="3.2"
+                        stroke-dasharray="78 22" stroke-linecap="round" />
+                    </svg>
+                    <div class="donut-txt">
+                      <div class="dv">78%</div>
+                      <div class="dl">Approved</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="legend">
+                  <div class="leg"><span class="leg-d" style="background:var(--green)"></span>Approved — 78%</div>
+                  <div class="leg"><span class="leg-d" style="background:var(--red)"></span>Rejected — 19%</div>
+                  <div class="leg"><span class="leg-d" style="background:var(--amber)"></span>Flagged — 3%</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-h">
+              <div class="card-t">Recent Decisions</div><button class="btn-sm" onclick="showP('history')">View
+                All</button>
+            </div>
+            <div class="tbl-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Module</th>
+                    <th>Decision</th>
+                    <th>Confidence</th>
+                    <th>Time</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="mod-bank">
+                    <td>#1041</td>
+                    <td>Ravi Kumar</td>
+                    <td>🏦 Banking</td>
+                    <td><span class="pill pill-green">✓ Approved</span></td>
+                    <td>94%</td>
+                    <td>2 min ago</td>
+                  </tr>
+                  <tr class="mod-hr">
+                    <td>#1040</td>
+                    <td>Priya Sharma</td>
+                    <td>👨‍💼 HR</td>
+                    <td><span class="pill pill-green">✓ Selected</span></td>
+                    <td>88%</td>
+                    <td>5 min ago</td>
+                  </tr>
+                  <tr class="mod-bank">
+                    <td>#1039</td>
+                    <td>James Wilson</td>
+                    <td>🏦 Banking</td>
+                    <td><span class="pill pill-red">✗ Rejected</span></td>
+                    <td>91%</td>
+                    <td>8 min ago</td>
+                  </tr>
+                  <tr class="mod-health">
+                    <td>#1038</td>
+                    <td>Meera Patel</td>
+                    <td>🏥 Healthcare</td>
+                    <td><span class="pill pill-green">✓ Normal</span></td>
+                    <td>87%</td>
+                    <td>12 min ago</td>
+                  </tr>
+                  <tr class="mod-hr">
+                    <td>#1037</td>
+                    <td>Arjun Das</td>
+                    <td>👨‍💼 HR</td>
+                    <td><span class="pill pill-red">✗ Rejected</span></td>
+                    <td>79%</td>
+                    <td>15 min ago</td>
+                  </tr>
+                  <tr class="mod-health">
+                    <td>#1036</td>
+                    <td>Ramesh Kumar</td>
+                    <td>🏥 Healthcare</td>
+                    <td><span class="pill pill-amber">⚠ Critical</span></td>
+                    <td>96%</td>
+                    <td>22 min ago</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ══════════ BANKING ══════════ -->
+        <div class="panel" id="panel-banking">
+          <div class="pg-head">
+            <div class="pg-tag">Banking Module</div>
+            <div class="pg-title">Loan Decision System</div>
+          </div>
+
+          <!-- STEP 1: Upload -->
+          <div class="g2" style="margin-bottom:1.2rem">
+            <div class="gcol">
+              <!-- Upload -->
+              <div class="card">
+                <div class="card-h">
+                  <div class="card-t">Step 1 — Upload Dataset</div>
+                </div>
+                <div class="card-body">
+                  <div class="upload-z" onclick="simulateUpload('bank')">
+                    <input type="file" accept=".csv" onchange="handleFile(this,'bank')">
+                    <div class="uz-ic">📂</div>
+                    <div class="uz-t">Upload Loan Dataset (CSV)</div>
+                    <p class="uz-s">Columns: name, income, credit_score, employment, loan_amount, phone</p>
+                    <button class="btn-run btn-outline" style="max-width:160px;margin:0 auto"
+                      onclick="event.stopPropagation();simulateUpload('bank')">Choose CSV File</button>
+                    <div class="uz-fn" id="bank-file-name">📄 sbi_loans_dataset.csv — 248 records loaded</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Rules -->
+              <div class="card" id="bank-rules-card">
+                <div class="card-h">
+                  <div>
+                    <div class="card-t">Step 2 — Set Decision Rules</div>
+                  </div>
+                  <div style="display:flex;gap:.5rem;align-items:center">
+                    <span class="rules-saved" id="bank-rules-saved">✓ Rules Saved</span>
+                    <button class="btn-sm" onclick="editRules('bank')">✏️ Edit Rules</button>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <div class="tabs">
+                    <button class="tab act" id="bank-tab-form" onclick="switchTab('bank','form')">📋 Form Rules</button>
+                    <button class="tab" id="bank-tab-prompt" onclick="switchTab('bank','prompt')">💬 Prompt
+                      Rules</button>
+                  </div>
+                  <div id="bank-form-area">
+                    <div class="frow">
+                      <div class="fi"><label>Min Monthly Income (₹)</label><input id="b-income" type="number"
+                          value="25000" placeholder="25000"></div>
+                      <div class="fi"><label>Min Credit Score</label><input id="b-credit" type="number" value="650"
+                          placeholder="650"></div>
+                    </div>
+                    <div class="frow">
+                      <div class="fi"><label>Employment Type</label><select id="b-emp">
+                          <option>Salaried</option>
+                          <option>Self-Employed</option>
+                          <option>Business</option>
+                          <option>Any</option>
+                        </select></div>
+                      <div class="fi"><label>Max Loan Amount (₹)</label><input id="b-loan" type="number" value="500000"
+                          placeholder="500000"></div>
+                    </div>
+                    <div class="frow">
+                      <div class="fi"><label>Min Employment Years</label><input id="b-years" type="number" value="1"
+                          placeholder="1"></div>
+                      <div class="fi"><label>Max Existing Loans</label><input id="b-existing" type="number" value="2"
+                          placeholder="2"></div>
+                    </div>
+                  </div>
+                  <div id="bank-prompt-area" style="display:none">
+                    <div class="fi-full"><label>Natural Language Rule</label>
+                      <textarea id="b-prompt"
+                        placeholder="e.g. Approve applicants with income above ₹30,000, credit score above 700, stable employment for more than 2 years. Reject if any loan defaults exist. Flag if income is borderline 25-30k.">Approve applicants with income above ₹25,000 and credit score above 650. Reject if credit score below 500 or existing loan defaults. Flag cases with credit score between 500-650 for manual review.</textarea>
+                    </div>
+                  </div>
+                  <div style="display:flex;gap:.7rem;flex-wrap:wrap">
+                    <button class="btn-run btn-outline" style="max-width:140px" onclick="saveRules('bank')">💾 Save
+                      Rules</button>
+                    <button class="btn-run btn-green" onclick="runBankAnalysis()">🤖 Run AI Analysis</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Results -->
+            <div class="gcol" id="bank-results-col">
+              <div class="card">
+                <div class="card-h">
+                  <div class="card-t">Step 3 — AI Analysis Results</div><span class="pill pill-gray"
+                    id="bank-status-pill">Waiting...</span>
+                </div>
+                <div class="card-body" id="bank-results-body">
+                  <div style="text-align:center;padding:2rem 1rem;color:var(--muted);font-size:.85rem">
+                    <div style="font-size:2.5rem;margin-bottom:.8rem">🤖</div>
+                    Upload a dataset and set rules, then click <strong>Run AI Analysis</strong> to see results here.
+                  </div>
+                </div>
+              </div>
+
+              <!-- Chatbot -->
+              <div class="chat-box">
+                <div class="chat-hd chat-green">
+                  <div class="chat-av" style="background:var(--green-bg)">🏦</div>
+                  <div>
+                    <div class="chat-nm">Banking AI Assistant</div>
+                    <div class="chat-st" style="color:var(--green)">Online · Ready to help</div>
+                  </div>
+                </div>
+                <div class="chat-msgs" id="bank-chat">
+                  <div class="msg bot">Hello! I'm your Banking AI assistant. Ask me about loan decisions, approval
+                    rates, or specific applicants.</div>
+                  <div class="msg bot">Try: "Why was Ravi approved?" or "Show rejection rate" or "Flag criteria"</div>
+                </div>
+                <div class="chat-inp-row">
+                  <input class="chat-inp" id="bank-chat-inp" placeholder="Ask about loan decisions..."
+                    onkeydown="if(event.key==='Enter')sendChat('bank')">
+                  <button class="chat-send" onclick="sendChat('bank')">➤</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Export -->
+          <div class="report-banner">
+            <div class="rb-t">📊 Export & Reports</div>
+            <div class="rb-s">Export all loan decisions with reasons, confidence scores and fairness analysis</div>
+            <div class="rb-btns">
+              <button class="rb-btn" onclick="exportExcel('Banking')">📥 Export Excel</button>
+              <button class="rb-btn" onclick="exportPDF('Banking')">📄 Export PDF Report</button>
+              <button class="rb-btn" onclick="showP('bias')">⚖️ Bias Analysis</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ══════════ BANK CLIENT REQUESTS ══════════ -->
+        <div class="panel" id="panel-bank-client">
+          <div class="pg-head">
+            <div class="pg-tag">Banking</div>
+            <div class="pg-title">Client Requests & Notifications</div>
+          </div>
+          <div style="margin-bottom:1.2rem">
+            <div class="card">
+              <div class="card-h">
+                <div class="card-t">Client Loan Requests</div><button class="btn-sm-g"
+                  onclick="runBankAnalysis();showP('banking')">▶ Run AI Analysis</button>
+              </div>
+              <div class="tbl-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Request ID</th>
+                      <th>Client Name</th>
+                      <th>Phone</th>
+                      <th>Amount (₹)</th>
+                      <th>Income</th>
+                      <th>Credit Score</th>
+                      <th>Status</th>
+                      <th>Notification</th>
+                    </tr>
+                  </thead>
+                  <tbody id="bank-req-table">
+                    <tr>
+                      <td>#REQ-001</td>
+                      <td>Ravi Kumar</td>
+                      <td>+91-98765-43210</td>
+                      <td>3,50,000</td>
+                      <td>₹45,000/mo</td>
+                      <td>740</td>
+                      <td><span class="pill pill-blue req-new">New</span></td>
+                      <td><span style="color:var(--muted);font-size:.74rem">Pending analysis</span></td>
+                    </tr>
+                    <tr>
+                      <td>#REQ-002</td>
+                      <td>James Wilson</td>
+                      <td>+91-98111-22333</td>
+                      <td>5,00,000</td>
+                      <td>₹28,000/mo</td>
+                      <td>580</td>
+                      <td><span class="pill pill-blue req-new">New</span></td>
+                      <td><span style="color:var(--muted);font-size:.74rem">Pending analysis</span></td>
+                    </tr>
+                    <tr>
+                      <td>#REQ-003</td>
+                      <td>Priya Mehta</td>
+                      <td>+91-97755-66441</td>
+                      <td>2,00,000</td>
+                      <td>₹32,000/mo</td>
+                      <td>690</td>
+                      <td><span class="pill pill-amber req-pending">Processing</span></td>
+                      <td><span style="color:var(--muted);font-size:.74rem">Pending analysis</span></td>
+                    </tr>
+                    <tr>
+                      <td>#REQ-004</td>
+                      <td>Sunita Rao</td>
+                      <td>+91-96644-55332</td>
+                      <td>4,50,000</td>
+                      <td>₹55,000/mo</td>
+                      <td>760</td>
+                      <td><span class="pill pill-blue req-new">New</span></td>
+                      <td><span style="color:var(--muted);font-size:.74rem">Pending analysis</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- User Notification Preview -->
+          <div class="card" style="margin-bottom:1.2rem">
+            <div class="card-h">
+              <div class="card-t">Client Notification Preview</div>
+              <div class="card-sub">What clients see on their webpage after analysis</div>
+            </div>
+            <div class="card-body">
+              <div class="g2">
+                <div class="user-notif-banner unb-approved">
+                  <div class="unb-ic">🎉</div>
+                  <div>
+                    <div class="unb-title">Dear Ravi Kumar — Your Loan is APPROVED!</div>
+                    <div class="unb-body">Congratulations! Your loan application of ₹3,50,000 with <strong>SBI
+                        Bank</strong> has been <strong>approved</strong> with a confidence score of
+                      <strong>94%</strong>.
+                      <ul class="unb-reasons">
+                        <li><span class="ri ri-ok">✓</span>Your monthly income of ₹45,000 exceeds the minimum threshold
+                          of ₹25,000</li>
+                        <li><span class="ri ri-ok">✓</span>Your credit score of 740 is Excellent (required: 650+)</li>
+                        <li><span class="ri ri-ok">✓</span>Stable salaried employment for 4+ years confirmed</li>
+                        <li><span class="ri ri-ok">✓</span>No existing loan defaults detected in your history</li>
+                      </ul>
+                      <div
+                        style="margin-top:.8rem;font-size:.78rem;background:var(--green-bg);padding:.7rem .9rem;border-radius:8px;border:1px solid rgba(26,107,74,.2);color:var(--green)">
+                        📋 <strong>Next Steps:</strong> Our relationship manager will contact you within 24 hours.
+                        Please keep your KYC documents (Aadhaar, PAN, salary slips) ready for verification.
+                      </div>
+                      <div class="wa-notif wa-ok" style="margin-top:.7rem">📱 WhatsApp sent: "Hi Ravi Kumar, your SBI
+                        loan of ₹3,50,000 has been approved! Our team will contact you within 24 hours. Ref: #LN-2041"
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="user-notif-banner unb-rejected">
+                  <div class="unb-ic">❌</div>
+                  <div>
+                    <div class="unb-title">Dear James Wilson — Loan Application Rejected</div>
+                    <div class="unb-body">We regret to inform you that your loan application of ₹5,00,000 has been
+                      <strong>rejected</strong> at this time.
+                      <ul class="unb-reasons">
+                        <li><span class="ri ri-no">✗</span>Credit score 580 is below the required minimum of 650</li>
+                        <li><span class="ri ri-no">✗</span>1 existing loan default was found in your credit history</li>
+                        <li><span class="ri ri-ok">✓</span>Income meets the threshold (₹28,000 ≥ ₹25,000)</li>
+                      </ul>
+                      <div class="improve-box" style="margin-top:.8rem">
+                        💡 <strong>How to get approved in future:</strong><br>
+                        1. Clear existing loan default — improves credit by ~80 points<br>
+                        2. Maintain consistent bill/EMI payments for 6 months<br>
+                        3. Reduce credit utilization below 30%<br>
+                        4. Reapply after 6 months of improved credit history
+                      </div>
+                      <div class="wa-notif wa-no" style="margin-top:.7rem">📱 WhatsApp sent: "Hi James Wilson, your SBI
+                        loan application was rejected. Reason: Credit score 580 (min 650 required). Improve your CIBIL
+                        score and reapply. Contact: support@sbi.com"</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ══════════ HR ══════════ -->
+        <div class="panel" id="panel-hr">
+          <div class="pg-head">
+            <div class="pg-tag">HR Module</div>
+            <div class="pg-title">Smart Hiring System</div>
+          </div>
+          <div class="g2" style="margin-bottom:1.2rem">
+            <div class="gcol">
+              <div class="card">
+                <div class="card-h">
+                  <div class="card-t">Step 1 — Upload Interview Scores</div>
+                </div>
+                <div class="card-body">
+                  <div class="upload-z" onclick="simulateUpload('hr')">
+                    <input type="file" accept=".csv" onchange="handleFile(this,'hr')">
+                    <div class="uz-ic">📋</div>
+                    <div class="uz-t">Upload Candidate Data (CSV)</div>
+                    <p class="uz-s">Columns: name, score, experience, skills, communication, phone</p>
+                    <button class="btn-run btn-outline" style="max-width:160px;margin:0 auto"
+                      onclick="event.stopPropagation();simulateUpload('hr')">Choose CSV File</button>
+                    <div class="uz-fn" id="hr-file-name">📄 tcs_candidates.csv — 12 applicants loaded</div>
+                  </div>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-h">
+                  <div class="card-t">Step 2 — Set Hiring Rules</div>
+                  <div style="display:flex;gap:.5rem;align-items:center">
+                    <span class="rules-saved" id="hr-rules-saved">✓ Rules Saved</span>
+                    <button class="btn-sm" onclick="editRules('hr')">✏️ Edit</button>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <div class="tabs">
+                    <button class="tab act" id="hr-tab-form" onclick="switchTab('hr','form')">📋 Form Rules</button>
+                    <button class="tab" id="hr-tab-prompt" onclick="switchTab('hr','prompt')">💬 Prompt Rules</button>
+                  </div>
+                  <div id="hr-form-area">
+                    <div class="frow">
+                      <div class="fi"><label>Job Role</label><input id="hr-role" value="Data Analyst"
+                          placeholder="Data Analyst"></div>
+                      <div class="fi"><label>Top N Candidates</label><input id="hr-top" type="number" value="3"
+                          placeholder="3"></div>
+                    </div>
+                    <div class="frow">
+                      <div class="fi"><label>Min Experience (years)</label><input id="hr-exp" type="number" value="2"
+                          placeholder="2"></div>
+                      <div class="fi"><label>Min Score (%)</label><input id="hr-score" type="number" value="70"
+                          placeholder="70"></div>
+                    </div>
+                    <div class="fi-full"><label>Required Skills</label><input id="hr-skills" value="Python, SQL"
+                        placeholder="Python, SQL, Tableau"></div>
+                  </div>
+                  <div id="hr-prompt-area" style="display:none">
+                    <div class="fi-full"><label>Natural Language Requirement</label>
+                      <textarea
+                        id="hr-prompt">Select top 3 candidates for Data Analyst role. Must have Python and SQL skills, minimum 2 years experience. Strong communication is important. Rank by overall suitability.</textarea>
+                    </div>
+                  </div>
+                  <div style="display:flex;gap:.7rem;flex-wrap:wrap">
+                    <button class="btn-run btn-outline" style="max-width:140px" onclick="saveRules('hr')">💾 Save
+                      Rules</button>
+                    <button class="btn-run btn-blue" onclick="runHRAnalysis()">🤖 Rank Candidates</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- HR Chatbot -->
+              <div class="chat-box">
+                <div class="chat-hd chat-blue">
+                  <div class="chat-av">👨‍💼</div>
+                  <div>
+                    <div class="chat-nm">HR AI Assistant</div>
+                    <div class="chat-st" style="color:var(--blue)">Online</div>
+                  </div>
+                </div>
+                <div class="chat-msgs" id="hr-chat">
+                  <div class="msg bot">Hi! I'm your HR assistant. Ask about candidates, skills, or rankings.</div>
+                  <div class="msg bot">Try: "Give best candidate for Data Analyst" or "Why was Arjun rejected?"</div>
+                </div>
+                <div class="chat-inp-row">
+                  <input class="chat-inp" id="hr-chat-inp" placeholder="Ask about candidates..."
+                    onkeydown="if(event.key==='Enter')sendChat('hr')">
+                  <button class="chat-send" style="background:var(--blue)" onclick="sendChat('hr')">➤</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="gcol">
+              <div class="card">
+                <div class="card-h">
+                  <div class="card-t">Step 3 — Ranked Candidates</div><span class="pill pill-gray"
+                    id="hr-status-pill">Waiting...</span>
+                </div>
+                <div class="card-body" id="hr-results-body">
+                  <div style="text-align:center;padding:2rem 1rem;color:var(--muted);font-size:.85rem">
+                    <div style="font-size:2.5rem;margin-bottom:.8rem">👨‍💼</div>Upload candidates CSV and set rules,
+                    then click <strong>Rank Candidates</strong>.
+                  </div>
+                </div>
+              </div>
+              <div class="report-banner">
+                <div class="rb-t">Export HR Results</div>
+                <div class="rb-s">Export all candidate rankings and decisions</div>
+                <div class="rb-btns">
+                  <button class="rb-btn" onclick="exportExcel('HR')">📥 Export Excel</button>
+                  <button class="rb-btn" onclick="exportPDF('HR')">📄 PDF Report</button>
+                  <button class="rb-btn" onclick="showP('bias')">⚖️ Bias Analysis</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ══════════ HR CLIENT REQUESTS ══════════ -->
+        <div class="panel" id="panel-hr-client">
+          <div class="pg-head">
+            <div class="pg-tag">HR</div>
+            <div class="pg-title">Candidate Requests & Notifications</div>
+          </div>
+          <div class="card" style="margin-bottom:1.2rem">
+            <div class="card-h">
+              <div class="card-t">Candidate Applications</div><button class="btn-sm-g"
+                onclick="runHRAnalysis();showP('hr')">▶ Run AI Analysis</button>
+            </div>
+            <div class="tbl-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>App ID</th>
+                    <th>Candidate Name</th>
+                    <th>Role</th>
+                    <th>Score</th>
+                    <th>Experience</th>
+                    <th>Phone</th>
+                    <th>Status</th>
+                    <th>Notification</th>
+                  </tr>
+                </thead>
+                <tbody id="hr-req-table">
+                  <tr>
+                    <td>#APP-001</td>
+                    <td>Priya Sharma</td>
+                    <td>Data Analyst</td>
+                    <td>94%</td>
+                    <td>3 yrs</td>
+                    <td>+91-98765-11111</td>
+                    <td><span class="pill pill-blue">New</span></td>
+                    <td><span style="color:var(--muted);font-size:.74rem">Pending</span></td>
+                  </tr>
+                  <tr>
+                    <td>#APP-002</td>
+                    <td>Rahul Verma</td>
+                    <td>Data Analyst</td>
+                    <td>87%</td>
+                    <td>2.5 yrs</td>
+                    <td>+91-98765-22222</td>
+                    <td><span class="pill pill-blue">New</span></td>
+                    <td><span style="color:var(--muted);font-size:.74rem">Pending</span></td>
+                  </tr>
+                  <tr>
+                    <td>#APP-003</td>
+                    <td>Arjun Das</td>
+                    <td>Data Analyst</td>
+                    <td>62%</td>
+                    <td>1 yr</td>
+                    <td>+91-98765-33333</td>
+                    <td><span class="pill pill-amber">Processing</span></td>
+                    <td><span style="color:var(--muted);font-size:.74rem">Pending</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-h">
+              <div class="card-t">Candidate Notification Preview</div>
+              <div class="card-sub">What candidates see after analysis</div>
+            </div>
+            <div class="card-body">
+              <div class="g2">
+                <div class="user-notif-banner unb-approved">
+                  <div class="unb-ic">🎊</div>
+                  <div>
+                    <div class="unb-title">Dear Priya Sharma — You are SELECTED!</div>
+                    <div class="unb-body"><strong>TCS</strong> is pleased to inform you that you have been
+                      <strong>selected</strong> for the <strong>Data Analyst</strong> position with a confidence of 94%.
+                      <ul class="unb-reasons">
+                        <li><span class="ri ri-ok">✓</span>Highest overall score (94%) among all candidates</li>
+                        <li><span class="ri ri-ok">✓</span>3 years of relevant experience (required: 2 years)</li>
+                        <li><span class="ri ri-ok">✓</span>Expert in Python, SQL, and Tableau — all required skills</li>
+                        <li><span class="ri ri-ok">✓</span>Excellent communication skills rated 92/100</li>
+                      </ul>
+                      <div class="next-steps">📋 <strong>Next Steps:</strong> Our HR team will contact you within 2
+                        business days for document verification. Please keep your offer acceptance ready. Welcome to
+                        TCS!</div>
+                      <div class="wa-notif wa-ok" style="margin-top:.6rem">📱 WhatsApp: "Congratulations Priya Sharma!
+                        You've been selected for Data Analyst at TCS. Our HR team will contact you within 2 days.
+                        Reference: #TCS-HR-2041"</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="user-notif-banner unb-rejected">
+                  <div class="unb-ic">📩</div>
+                  <div>
+                    <div class="unb-title">Dear Arjun Das — Application Update</div>
+                    <div class="unb-body">Thank you for applying at <strong>TCS</strong> for the <strong>Data
+                        Analyst</strong> role. After careful AI-assisted evaluation, we regret to inform you that you
+                      were not selected at this time.
+                      <ul class="unb-reasons">
+                        <li><span class="ri ri-no">✗</span>Overall score 62% is below the minimum threshold of 70%</li>
+                        <li><span class="ri ri-no">✗</span>Only 1 year experience (minimum 2 years required for this
+                          role)</li>
+                        <li><span class="ri ri-warn">!</span>Missing SQL skills which are required for Data Analyst</li>
+                      </ul>
+                      <div class="improve-box" style="margin-top:.7rem">
+                        💡 <strong>How to improve for future applications:</strong><br>
+                        1. Complete an SQL certification (e.g. Oracle SQL or PostgreSQL — 2-3 months)<br>
+                        2. Build 2-3 end-to-end data analysis portfolio projects on GitHub<br>
+                        3. Gain 1 more year of hands-on experience to meet the 2-year requirement<br>
+                        4. Practice SQL query optimization and data visualization with Tableau<br>
+                        <em style="color:var(--green);display:block;margin-top:.4rem">🌟 We encourage you to reapply in
+                          12 months. TCS values your interest!</em>
+                      </div>
+                      <div class="wa-notif wa-no" style="margin-top:.6rem">📱 WhatsApp: "Dear Arjun Das, your TCS
+                        application for Data Analyst was not shortlisted this time. Key gap: SQL skills & experience.
+                        Tips sent to your email. Keep improving! — TCS HR"</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ══════════ HEALTHCARE ══════════ -->
+        <div class="panel" id="panel-healthcare">
+          <div class="pg-head">
+            <div class="pg-tag">Healthcare Module</div>
+            <div class="pg-title">Patient Decision System</div>
+          </div>
+          <div class="g2" style="margin-bottom:1.2rem">
+            <div class="gcol">
+              <div class="card">
+                <div class="card-h">
+                  <div class="card-t">Step 1 — Upload Patient Data</div>
+                </div>
+                <div class="card-body">
+                  <div class="upload-z" onclick="simulateUpload('health')">
+                    <input type="file" accept=".csv" onchange="handleFile(this,'health')">
+                    <div class="uz-ic">🏥</div>
+                    <div class="uz-t">Upload Patient Data (CSV)</div>
+                    <p class="uz-s">Columns: name, age, bp, temperature, spo2, heart_rate, glucose, symptoms, phone</p>
+                    <button class="btn-run btn-outline" style="max-width:160px;margin:0 auto"
+                      onclick="event.stopPropagation();simulateUpload('health')">Choose CSV File</button>
+                    <div class="uz-fn" id="health-file-name">📄 apollo_patients.csv — 18 patients loaded</div>
+                  </div>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-h">
+                  <div class="card-t">Step 2 — Set Medical Rules</div>
+                  <div style="display:flex;gap:.5rem;align-items:center">
+                    <span class="rules-saved" id="health-rules-saved">✓ Rules Saved</span>
+                    <button class="btn-sm" onclick="editRules('health')">✏️ Edit</button>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <div class="tabs">
+                    <button class="tab act" id="health-tab-form" onclick="switchTab('health','form')">📋 Form
+                      Rules</button>
+                    <button class="tab" id="health-tab-prompt" onclick="switchTab('health','prompt')">💬 Prompt
+                      Rules</button>
+                  </div>
+                  <div id="health-form-area">
+                    <div class="frow">
+                      <div class="fi"><label>Normal BP (systolic max)</label><input id="h-bp" value="120"
+                          placeholder="120"></div>
+                      <div class="fi"><label>Normal Temp max (°C)</label><input id="h-temp" value="37.2"
+                          placeholder="37.2"></div>
+                    </div>
+                    <div class="frow">
+                      <div class="fi"><label>Critical SpO2 below (%)</label><input id="h-spo2" value="90"
+                          placeholder="90"></div>
+                      <div class="fi"><label>Emergency Glucose above</label><input id="h-glucose" value="300"
+                          placeholder="300 mg/dL"></div>
+                    </div>
+                    <div class="frow">
+                      <div class="fi"><label>Risk Heart Rate above</label><input id="h-hr" value="100"
+                          placeholder="100 bpm"></div>
+                      <div class="fi"><label>Critical Temp above (°C)</label><input id="h-crittemp" value="39"
+                          placeholder="39"></div>
+                    </div>
+                  </div>
+                  <div id="health-prompt-area" style="display:none">
+                    <div class="fi-full"><label>Medical Rule (Prompt)</label>
+                      <textarea
+                        id="health-prompt">Flag patients with SpO2 below 90% as CRITICAL and assign to Cardiologist. Temperature above 39°C with heart rate above 120 is CRITICAL. Temperature 38-39°C is RISK. Glucose above 300 assign to Endocrinologist. Assign chest pain patients to Cardiologist. Assign fever patients to General Physician.</textarea>
+                    </div>
+                  </div>
+                  <div style="display:flex;gap:.7rem;flex-wrap:wrap">
+                    <button class="btn-run btn-outline" style="max-width:140px" onclick="saveRules('health')">💾 Save
+                      Rules</button>
+                    <button class="btn-run btn-amber" onclick="runHealthAnalysis()">🤖 Analyze & Predict</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Health Chatbot -->
+              <div class="chat-box">
+                <div class="chat-hd chat-health">
+                  <div class="chat-av">🏥</div>
+                  <div>
+                    <div class="chat-nm">Medical AI Assistant</div>
+                    <div class="chat-st" style="color:#8a6000">Online</div>
+                  </div>
+                </div>
+                <div class="chat-msgs" id="health-chat">
+                  <div class="msg bot">Hello! I'm your Medical AI assistant. Ask about patient conditions, severity, or
+                    doctor assignments.</div>
+                </div>
+                <div class="chat-inp-row">
+                  <input class="chat-inp" id="health-chat-inp" placeholder="Ask about patients..."
+                    onkeydown="if(event.key==='Enter')sendChat('health')">
+                  <button class="chat-send" style="background:var(--amber);color:var(--ink)"
+                    onclick="sendChat('health')">➤</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="gcol">
+              <div class="card">
+                <div class="card-h">
+                  <div class="card-t">Step 3 — Patient Triage Results</div><span class="pill pill-gray"
+                    id="health-status-pill">Waiting...</span>
+                </div>
+                <div class="card-body" id="health-results-body">
+                  <div style="text-align:center;padding:2rem 1rem;color:var(--muted);font-size:.85rem">
+                    <div style="font-size:2.5rem;margin-bottom:.8rem">🏥</div>Upload patient data and set rules, then
+                    click <strong>Analyze & Predict</strong>.
+                  </div>
+                </div>
+              </div>
+              <div class="report-banner">
+                <div class="rb-t">Export Healthcare Results</div>
+                <div class="rb-s">Export patient triage results and doctor assignments</div>
+                <div class="rb-btns">
+                  <button class="rb-btn" onclick="exportExcel('Healthcare')">📥 Export Excel</button>
+                  <button class="rb-btn" onclick="exportPDF('Healthcare')">📄 PDF Report</button>
+                  <button class="rb-btn" onclick="showP('bias')">⚖️ Bias Analysis</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ══════════ HEALTH CLIENT NOTIFICATIONS ══════════ -->
+        <div class="panel" id="panel-health-client">
+          <div class="pg-head">
+            <div class="pg-tag">Healthcare</div>
+            <div class="pg-title">Patient Notifications</div>
+          </div>
+          <div class="card" style="margin-bottom:1.2rem">
+            <div class="card-h">
+              <div class="card-t">Patient Requests</div><button class="btn-sm-g"
+                onclick="runHealthAnalysis();showP('healthcare')">▶ Run AI Analysis</button>
+            </div>
+            <div class="tbl-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Patient ID</th>
+                    <th>Name</th>
+                    <th>Age</th>
+                    <th>Key Vitals</th>
+                    <th>Symptoms</th>
+                    <th>Phone</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="health-req-table">
+                  <tr>
+                    <td>#PAT-001</td>
+                    <td>Ramesh Kumar</td>
+                    <td>58</td>
+                    <td>SpO2: 86%, BP: 160/100</td>
+                    <td>Chest pain, Breathlessness</td>
+                    <td>+91-98765-01234</td>
+                    <td><span class="pill pill-red">Critical</span></td>
+                  </tr>
+                  <tr>
+                    <td>#PAT-002</td>
+                    <td>Meera Patel</td>
+                    <td>42</td>
+                    <td>Temp: 38.9°C, HR: 108</td>
+                    <td>High fever, Body ache</td>
+                    <td>+91-98765-05678</td>
+                    <td><span class="pill pill-amber">Risk</span></td>
+                  </tr>
+                  <tr>
+                    <td>#PAT-003</td>
+                    <td>Sunita Devi</td>
+                    <td>34</td>
+                    <td>Temp: 37.1°C, BP: 118/78</td>
+                    <td>Routine checkup</td>
+                    <td>+91-98765-09012</td>
+                    <td><span class="pill pill-green">Normal</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-h">
+              <div class="card-t">Patient Notification Preview</div>
+              <div class="card-sub">What patients see on their webpage after analysis</div>
+            </div>
+            <div class="card-body">
+              <div style="display:flex;flex-direction:column;gap:1rem">
+                <div class="user-notif-banner unb-rejected" style="border-color:rgba(231,76,60,.3)">
+                  <div class="unb-ic">🚨</div>
+                  <div>
+                    <div class="unb-title">Dear Ramesh Kumar — CRITICAL: Immediate Medical Attention Required</div>
+                    <div class="unb-body">Our AI health analysis has flagged your condition as
+                      <strong>CRITICAL</strong>. Please proceed to the Emergency Department immediately.
+                      <ul class="unb-reasons" style="margin-top:.6rem">
+                        <li><span class="ri ri-no">✗</span>SpO2 level is 86% — critically low (normal: 95%+). This
+                          indicates possible cardiac/respiratory emergency</li>
+                        <li><span class="ri ri-no">✗</span>Blood pressure 160/100 — Stage 2 hypertension requiring
+                          immediate attention</li>
+                        <li><span class="ri ri-warn">!</span>Chest pain and breathlessness are serious warning signs
+                        </li>
+                      </ul>
+                      <div
+                        style="background:rgba(231,76,60,.1);border:1px solid rgba(231,76,60,.2);border-radius:8px;padding:.8rem 1rem;margin-top:.8rem;font-size:.79rem;color:var(--red)">
+                        🏥 <strong>Doctor Assigned:</strong> Dr. Rajesh Arora (Senior Cardiologist, Apollo Hospital,
+                        Room 304)<br>
+                        📋 <strong>Action:</strong> Report to Emergency Reception immediately. Your case has been
+                        prioritized.
+                      </div>
+                      <div class="wa-notif wa-no" style="margin-top:.7rem">📱 WhatsApp: "URGENT — Dear Ramesh Kumar,
+                        your health analysis shows CRITICAL condition (SpO2: 86%). Please come to Apollo Hospital
+                        Emergency IMMEDIATELY. Dr. Arora is assigned. Call: 1800-XXX-XXXX"</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="user-notif-banner unb-approved">
+                  <div class="unb-ic">✅</div>
+                  <div>
+                    <div class="unb-title">Dear Sunita Devi — Health Status: NORMAL</div>
+                    <div class="unb-body">Good news! Your health analysis shows all vitals are within normal range.
+                      <ul class="unb-reasons">
+                        <li><span class="ri ri-ok">✓</span>Temperature 37.1°C — Normal range</li>
+                        <li><span class="ri ri-ok">✓</span>Blood pressure 118/78 — Healthy</li>
+                        <li><span class="ri ri-ok">✓</span>All other vitals within normal parameters</li>
+                      </ul>
+                      <div class="next-steps">📋 <strong>Assigned:</strong> Dr. V. Nair (General Physician) for your
+                        routine checkup. Please report to OPD Room 102 at your scheduled time. Keep up the healthy
+                        habits!</div>
+                      <div class="wa-notif wa-ok" style="margin-top:.6rem">📱 WhatsApp: "Dear Sunita Devi, your health
+                        checkup results show NORMAL status at Apollo Hospital. Dr. V. Nair (GP) is assigned. OPD Room
+                        102. Keep up the healthy habits!"</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ══════════ BIAS ANALYTICS ══════════ -->
+        <div class="panel" id="panel-bias">
+          <div class="pg-head">
+            <div class="pg-tag">Bias Analytics</div>
+            <div class="pg-title">Old CSV vs New AI — Bias Comparison</div>
+          </div>
+          <div class="g3" style="margin-bottom:1.2rem">
+            <div class="card">
+              <div class="card-h">
+                <div class="card-t">Upload Old Dataset</div>
+              </div>
+              <div class="card-body">
+                <div class="upload-z" onclick="simulateUpload('bias-old')">
+                  <input type="file" accept=".csv">
+                  <div class="uz-ic">📂</div>
+                  <div class="uz-t">Old / Historical CSV</div>
+                  <p class="uz-s">Your previous decision dataset</p>
+                  <button class="btn-run btn-outline" style="max-width:130px;margin:0 auto"
+                    onclick="event.stopPropagation();simulateUpload('bias-old')">Choose Old CSV</button>
+                  <div class="uz-fn" id="bias-old-name">📄 old_decisions_2024.csv loaded</div>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-h">
+                <div class="card-t">Upload New AI Results</div>
+              </div>
+              <div class="card-body">
+                <div class="upload-z" style="border-color:rgba(26,107,74,.3)" onclick="simulateUpload('bias-new')">
+                  <input type="file" accept=".csv">
+                  <div class="uz-ic">🤖</div>
+                  <div class="uz-t">New AI Result CSV</div>
+                  <p class="uz-s">Latest EquiMind AI output</p>
+                  <button class="btn-run btn-outline"
+                    style="max-width:130px;margin:0 auto;border-color:var(--green);color:var(--green)"
+                    onclick="event.stopPropagation();simulateUpload('bias-new')">Choose New CSV</button>
+                  <div class="uz-fn" id="bias-new-name">📄 equimind_results_2025.csv loaded</div>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-h">
+                <div class="card-t">Select Industry</div>
+              </div>
+              <div class="card-body">
+                <div class="fi-full" style="margin-bottom:.8rem"><label>Industry to Compare</label>
+                  <select id="bias-industry">
+                    <option value="banking">🏦 Banking (Loan Decisions)</option>
+                    <option value="hr">👨‍💼 HR (Hiring)</option>
+                    <option value="healthcare">🏥 Healthcare (Patient Triage)</option>
+                    <option value="all">📊 All Industries Combined</option>
+                  </select>
+                </div>
+                <div class="fi-full"><label>Comparison Metric</label>
+                  <select>
+                    <option>Gender Bias</option>
+                    <option>Age Discrimination</option>
+                    <option>Income/Socioeconomic</option>
+                    <option>All Metrics</option>
+                  </select>
+                </div>
+                <button class="btn-run btn-green" style="margin-top:.9rem" onclick="runBiasCompare()">📊 Run Bias
+                  Comparison</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="bias-results" style="display:none;animation:pIn .4s both">
+            <div class="bias-panel" style="margin-bottom:1.2rem">
+              <div class="bias-card">
+                <div class="bias-title"><span style="font-size:1.1rem">📉</span><span class="bias-b">Before — Old Data
+                    (High Bias)</span></div>
+                <div class="bbr">
+                  <div class="bbr-hd"><span class="bbr-l">Gender Bias</span><span class="bbr-v"
+                      style="color:var(--red)">42%</span></div>
+                  <div class="bbr-tr">
+                    <div class="bbr-f bf-red" style="width:42%"></div>
+                  </div>
+                </div>
+                <div class="bbr">
+                  <div class="bbr-hd"><span class="bbr-l">Age Discrimination (45-55)</span><span class="bbr-v"
+                      style="color:var(--red)">38%</span></div>
+                  <div class="bbr-tr">
+                    <div class="bbr-f bf-red" style="width:38%;animation-delay:.15s"></div>
+                  </div>
+                </div>
+                <div class="bbr">
+                  <div class="bbr-hd"><span class="bbr-l">Income/Socioeconomic Skew</span><span class="bbr-v"
+                      style="color:var(--red)">55%</span></div>
+                  <div class="bbr-tr">
+                    <div class="bbr-f bf-red" style="width:55%;animation-delay:.3s"></div>
+                  </div>
+                </div>
+                <div class="bbr">
+                  <div class="bbr-hd"><span class="bbr-l">Geographic/Location Bias</span><span class="bbr-v"
+                      style="color:var(--red)">29%</span></div>
+                  <div class="bbr-tr">
+                    <div class="bbr-f bf-red" style="width:29%;animation-delay:.45s"></div>
+                  </div>
+                </div>
+                <div class="bbr">
+                  <div class="bbr-hd"><span class="bbr-l">Approval Rate Parity</span><span class="bbr-v"
+                      style="color:var(--red)">61%</span></div>
+                  <div class="bbr-tr">
+                    <div class="bbr-f bf-red" style="width:61%;animation-delay:.6s"></div>
+                  </div>
+                </div>
+                <div class="bias-alert">⚠️ <div><strong>Detected:</strong> Age-based loan rejection disparity (group
+                    45–55), gender bias in HR selections (female candidates underscored), income-based healthcare
+                    prioritization.</div>
+                </div>
+              </div>
+              <div class="bias-card">
+                <div class="bias-title"><span style="font-size:1.1rem">📈</span><span class="bias-a">After — EquiMind AI
+                    (Bias Reduced)</span></div>
+                <div class="bbr">
+                  <div class="bbr-hd"><span class="bbr-l">Gender Bias</span><span class="bbr-v"
+                      style="color:var(--green)">4%</span></div>
+                  <div class="bbr-tr">
+                    <div class="bbr-f bf-green" style="width:4%"></div>
+                  </div>
+                </div>
+                <div class="bbr">
+                  <div class="bbr-hd"><span class="bbr-l">Age Discrimination (45-55)</span><span class="bbr-v"
+                      style="color:var(--green)">6%</span></div>
+                  <div class="bbr-tr">
+                    <div class="bbr-f bf-green" style="width:6%;animation-delay:.15s"></div>
+                  </div>
+                </div>
+                <div class="bbr">
+                  <div class="bbr-hd"><span class="bbr-l">Income/Socioeconomic Skew</span><span class="bbr-v"
+                      style="color:var(--green)">11%</span></div>
+                  <div class="bbr-tr">
+                    <div class="bbr-f bf-green" style="width:11%;animation-delay:.3s"></div>
+                  </div>
+                </div>
+                <div class="bbr">
+                  <div class="bbr-hd"><span class="bbr-l">Geographic/Location Bias</span><span class="bbr-v"
+                      style="color:var(--green)">3%</span></div>
+                  <div class="bbr-tr">
+                    <div class="bbr-f bf-green" style="width:3%;animation-delay:.45s"></div>
+                  </div>
+                </div>
+                <div class="bbr">
+                  <div class="bbr-hd"><span class="bbr-l">Approval Rate Parity</span><span class="bbr-v"
+                      style="color:var(--green)">96%</span></div>
+                  <div class="bbr-tr">
+                    <div class="bbr-f bf-green" style="width:96%;animation-delay:.6s"></div>
+                  </div>
+                </div>
+                <div class="bias-summary">
+                  <div class="bs-val">↓ 87%</div>
+                  <div class="bs-lbl">Overall Bias Reduction by EquiMind AI</div>
+                </div>
+              </div>
+            </div>
+            <div class="g3">
+              <div class="card">
+                <div class="card-h">
+                  <div class="card-t">Fairness Scores by Industry</div>
+                </div>
+                <div class="card-body">
+                  <div class="gauge-row">
+                    <div class="gr mod-bank">
+                      <div class="gr-hd"><span class="gr-l">🏦 Banking</span><span class="gr-v">92/100</span></div>
+                      <div class="gr-tr">
+                        <div class="gr-f" style="width:92%"></div>
+                      </div>
+                    </div>
+                    <div class="gr mod-hr">
+                      <div class="gr-hd"><span class="gr-l">👨‍💼 HR Hiring</span><span class="gr-v">88/100</span></div>
+                      <div class="gr-tr">
+                        <div class="gr-f" style="width:88%;animation-delay:.2s"></div>
+                      </div>
+                    </div>
+                    <div class="gr mod-health">
+                      <div class="gr-hd"><span class="gr-l">🏥 Healthcare</span><span class="gr-v">95/100</span></div>
+                      <div class="gr-tr">
+                        <div class="gr-f" style="width:95%;animation-delay:.4s"></div>
+                      </div>
+                    </div>
+                    <div class="gr">
+                      <div class="gr-hd"><span class="gr-l">Overall Platform</span><span class="gr-v">92/100</span>
+                      </div>
+                      <div class="gr-tr">
+                        <div class="gr-f" style="width:92%;animation-delay:.6s"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-h">
+                  <div class="card-t">Bias Reduction by Category</div>
+                </div>
+                <div class="card-body">
+                  <div class="gauge-row">
+                    <div class="gr">
+                      <div class="gr-hd"><span class="gr-l">Gender Bias</span><span class="gr-v"
+                          style="color:var(--green)">↓ 90%</span></div>
+                      <div class="gr-tr">
+                        <div class="gr-f" style="width:90%"></div>
+                      </div>
+                    </div>
+                    <div class="gr">
+                      <div class="gr-hd"><span class="gr-l">Age Discrimination</span><span class="gr-v"
+                          style="color:var(--green)">↓ 84%</span></div>
+                      <div class="gr-tr">
+                        <div class="gr-f" style="width:84%;animation-delay:.2s"></div>
+                      </div>
+                    </div>
+                    <div class="gr">
+                      <div class="gr-hd"><span class="gr-l">Socioeconomic</span><span class="gr-v"
+                          style="color:var(--green)">↓ 80%</span></div>
+                      <div class="gr-tr">
+                        <div class="gr-f" style="width:80%;animation-delay:.4s"></div>
+                      </div>
+                    </div>
+                    <div class="gr">
+                      <div class="gr-hd"><span class="gr-l">Location Bias</span><span class="gr-v"
+                          style="color:var(--green)">↓ 90%</span></div>
+                      <div class="gr-tr">
+                        <div class="gr-f" style="width:90%;animation-delay:.6s"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-h">
+                  <div class="card-t">Generate Report</div>
+                </div>
+                <div class="card-body" style="display:flex;flex-direction:column;gap:.8rem">
+                  <button class="btn-run btn-green" onclick="exportExcel('BiasReport')">📥 Export Excel Report</button>
+                  <button class="btn-run btn-ink" onclick="exportPDF('BiasReport')">📄 Export PDF Report</button>
+                  <button class="btn-run btn-blue"
+                    onclick="showToast('📊','Full bias analysis report generating...','info');setTimeout(()=>showToast('✅','Report ready! Check your downloads.','ok'),2200)">📊
+                    Full Analysis Report</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ══════════ HISTORY ══════════ -->
+        <div class="panel" id="panel-history">
+          <div class="pg-head">
+            <div class="pg-tag">Audit Trail</div>
+            <div class="pg-title">History — All Decisions</div>
+          </div>
+          <div class="hist-filter">
+            <button class="hf-btn act" id="hist-filter-all" onclick="filterHist('all',this)">All Modules</button>
+            <button class="hf-btn mod-bank" onclick="filterHist('banking',this)">🏦 Banking</button>
+            <button class="hf-btn mod-hr" onclick="filterHist('hr',this)">👨‍💼 HR</button>
+            <button class="hf-btn mod-health" onclick="filterHist('healthcare',this)">🏥 Healthcare</button>
+          </div>
+          <div class="card" style="margin-bottom:1.2rem">
+            <div class="card-h">
+              <div class="card-t">Decision Log</div>
+              <div style="display:flex;gap:.6rem">
+                <button class="btn-sm" onclick="exportExcel('History')">📥 Export Excel</button>
+                <button class="btn-sm" onclick="exportPDF('History')">📄 Export PDF</button>
+              </div>
+            </div>
+            <div class="tbl-wrap">
+              <table id="history-table">
+                <thead>
+                  <tr>
+                    <th>Date & Time</th>
+                    <th>Module</th>
+                    <th>Dataset</th>
+                    <th>Total</th>
+                    <th>Approved</th>
+                    <th>Rejected</th>
+                    <th>Flagged</th>
+                    <th>Fairness</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="hist-row banking mod-bank">
+                    <td>Apr 26, 2025 · 14:22</td>
+                    <td>🏦 Banking</td>
+                    <td>sbi_loans_apr26.csv</td>
+                    <td>248</td>
+                    <td><span class="pill pill-green">192 (77%)</span></td>
+                    <td><span class="pill pill-red">56 (23%)</span></td>
+                    <td><span class="pill pill-amber">4</span></td>
+                    <td><span style="color:var(--green);font-weight:700">94</span></td>
+                  </tr>
+                  <tr class="hist-row hr mod-hr">
+                    <td>Apr 26, 2025 · 11:05</td>
+                    <td>👨‍💼 HR</td>
+                    <td>tcs_candidates_apr26.csv</td>
+                    <td>12</td>
+                    <td><span class="pill pill-green">3 Selected</span></td>
+                    <td><span class="pill pill-red">9 Rejected</span></td>
+                    <td><span class="pill pill-amber">1</span></td>
+                    <td><span style="color:var(--green);font-weight:700">88</span></td>
+                  </tr>
+                  <tr class="hist-row healthcare mod-health">
+                    <td>Apr 25, 2025 · 16:40</td>
+                    <td>🏥 Healthcare</td>
+                    <td>apollo_patients_apr25.csv</td>
+                    <td>18</td>
+                    <td><span class="pill pill-green">12 Normal</span></td>
+                    <td><span class="pill pill-red">3 Critical</span></td>
+                    <td><span class="pill pill-amber">3 Risk</span></td>
+                    <td><span style="color:var(--green);font-weight:700">96</span></td>
+                  </tr>
+                  <tr class="hist-row banking mod-bank">
+                    <td>Apr 24, 2025 · 09:18</td>
+                    <td>🏦 Banking</td>
+                    <td>sbi_loans_apr24.csv</td>
+                    <td>302</td>
+                    <td><span class="pill pill-green">240 (79%)</span></td>
+                    <td><span class="pill pill-red">62 (21%)</span></td>
+                    <td><span class="pill pill-amber">6</span></td>
+                    <td><span style="color:var(--green);font-weight:700">91</span></td>
+                  </tr>
+                  <tr class="hist-row hr mod-hr">
+                    <td>Apr 23, 2025 · 13:55</td>
+                    <td>👨‍💼 HR</td>
+                    <td>tcs_hiring_apr23.csv</td>
+                    <td>28</td>
+                    <td><span class="pill pill-green">8 Selected</span></td>
+                    <td><span class="pill pill-red">20 Rejected</span></td>
+                    <td>0</td>
+                    <td><span style="color:var(--amber);font-weight:700">82</span></td>
+                  </tr>
+                  <tr class="hist-row healthcare mod-health">
+                    <td>Apr 22, 2025 · 08:30</td>
+                    <td>🏥 Healthcare</td>
+                    <td>apollo_patients_apr22.csv</td>
+                    <td>24</td>
+                    <td><span class="pill pill-green">16 Normal</span></td>
+                    <td><span class="pill pill-red">5 Critical</span></td>
+                    <td><span class="pill pill-amber">3 Risk</span></td>
+                    <td><span style="color:var(--green);font-weight:700">94</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ══════════ NOTIFICATIONS ══════════ -->
+        <div class="panel" id="panel-notifications">
+          <div class="pg-head">
+            <div class="pg-tag">System</div>
+            <div class="pg-title">Notifications & Alerts</div>
+          </div>
+          <div class="notif-card nc-g">
+            <div class="nc-ic">✅</div>
+            <div style="flex:1">
+              <div class="nc-t">Loan Approved — Ravi Kumar</div>
+              <div class="nc-s">Banking module · Confidence 94% · WhatsApp sent to +91-98765-43210 · Ref #LN-2041</div>
+            </div>
+            <div class="nc-time">2 min ago</div>
+          </div>
+          <div class="notif-card nc-r">
+            <div class="nc-ic">❌</div>
+            <div style="flex:1">
+              <div class="nc-t">Loan Rejected — James Wilson</div>
+              <div class="nc-s">Banking · Credit score 580 below min 650 · WhatsApp rejection notice sent</div>
+            </div>
+            <div class="nc-time">8 min ago</div>
+          </div>
+          <div class="notif-card nc-a">
+            <div class="nc-ic">🚩</div>
+            <div style="flex:1">
+              <div class="nc-t">Flag Detected — Priya Mehta (Banking)</div>
+              <div class="nc-s">Borderline case · Income ₹26,000 (threshold ₹25,000) · Credit score 610 (req 650) ·
+                Auto-Solve available</div>
+            </div>
+            <div class="nc-time">12 min ago</div>
+          </div>
+          <div class="notif-card nc-b">
+            <div class="nc-ic">👨‍💼</div>
+            <div style="flex:1">
+              <div class="nc-t">HR Selection Complete — Data Analyst</div>
+              <div class="nc-s">3 candidates selected, 9 notified via WhatsApp · TCS · Ref #TCS-HR-041</div>
+            </div>
+            <div class="nc-time">25 min ago</div>
+          </div>
+          <div class="notif-card nc-r">
+            <div class="nc-ic">🚨</div>
+            <div style="flex:1">
+              <div class="nc-t">Critical Patient — Ramesh Kumar</div>
+              <div class="nc-s">Healthcare · SpO2 86% · Assigned to Dr. Arora (Cardiologist) · Family notified via
+                WhatsApp</div>
+            </div>
+            <div class="nc-time">1 hr ago</div>
+          </div>
+          <div class="notif-card nc-a">
+            <div class="nc-ic">⚠️</div>
+            <div style="flex:1">
+              <div class="nc-t">Bias Alert — Age Group Disparity Detected</div>
+              <div class="nc-s">Banking module · Group 45–55 shows 18% higher rejection rate than other groups · Review
+                required</div>
+            </div>
+            <div class="nc-time">2 hr ago</div>
+          </div>
+          <div class="notif-card nc-g">
+            <div class="nc-ic">📊</div>
+            <div style="flex:1">
+              <div class="nc-t">Bias Analysis Complete — 87% Reduction</div>
+              <div class="nc-s">Old CSV vs EquiMind AI results compared · Overall fairness score: 92/100</div>
+            </div>
+            <div class="nc-time">3 hr ago</div>
+          </div>
+        </div>
+
+      </div><!-- /content -->
+    </div><!-- /main -->
+  </div><!-- /dashboard -->
+
+  <!-- ═══════════════════════════════════════════
+     CLIENT DASHBOARD
+═══════════════════════════════════════════ -->
+  <div id="pg-client-dashboard" class="page">
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+      <div class="sb-logo"><span class="nav-dot"></span><span class="sb-logo-t">EquiMind AI</span></div>
+      <nav class="sb-nav">
+        <div class="sb-sec">Your Portal</div>
+        <button class="sb-item act" onclick="showClientPage('overview')"><span class="sb-icon">📊</span>Overview</button>
+        <button class="sb-item" onclick="showClientPage('requests')"><span class="sb-icon">📋</span>My Requests</button>
+        <button class="sb-item" onclick="showClientPage('new-request')"><span class="sb-icon">➕</span>New Request</button>
+        <button class="sb-item" onclick="showClientPage('messages')"><span class="sb-icon">💬</span>Messages</button>
+        <div class="sb-sec">Support</div>
+        <button class="sb-item" onclick="showClientPage('faq')"><span class="sb-icon">❓</span>FAQ</button>
+        <button class="sb-item" onclick="showClientPage('contact')"><span class="sb-icon">☎️</span>Contact Us</button>
+      </nav>
+      <div class="sb-foot">
+        <div class="sb-org">
+          <div class="sb-av" id="client-sb-av">A</div>
+          <div>
+            <div class="sb-uname" id="client-sb-name">Client</div>
+            <div class="sb-urole" id="client-sb-type">Bank Request</div>
+          </div>
+        </div>
+        <button class="sb-logout" onclick="doClientLogout()">← Logout</button>
+      </div>
+    </div>
+
+    <!-- MAIN -->
+    <div class="main">
+      <div class="topbar">
+        <div class="tb-t" id="client-tb-title">Overview</div>
+        <div class="tb-r">
+          <div class="tb-search">🔍 Search...</div>
+          <div class="tb-notif">🔔<span class="nb"></span></div>
+          <div class="tb-org" id="client-tb-org">My Portal</div>
+        </div>
+      </div>
+
+      <div class="content">
+        <!-- OVERVIEW -->
+        <div class="panel act" id="client-panel-overview">
+          <div class="pg-head">
+            <div class="pg-tag">Welcome</div>
+            <div class="pg-title" id="client-greeting">Hello, Client</div>
+          </div>
+          
+          <div class="card" style="background:linear-gradient(135deg,var(--green-bg),rgba(45,91,227,.1));border:2px solid var(--green);margin-bottom:1.5rem">
+            <div class="card-h">
+              <div class="card-t">Request Status</div>
+              <span class="pill pill-green">Active</span>
+            </div>
+            <div class="card-body">
+              <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:1rem">
+                <div style="text-align:center;padding:1rem;background:rgba(255,255,255,.5);border-radius:8px">
+                  <div style="font-size:1.8rem;font-weight:700;color:var(--green)">3</div>
+                  <div style="color:var(--muted);font-size:.85rem">Total Requests</div>
+                </div>
+                <div style="text-align:center;padding:1rem;background:rgba(255,255,255,.5);border-radius:8px">
+                  <div style="font-size:1.8rem;font-weight:700;color:var(--green)">1</div>
+                  <div style="color:var(--muted);font-size:.85rem">Approved</div>
+                </div>
+                <div style="text-align:center;padding:1rem;background:rgba(255,255,255,.5);border-radius:8px">
+                  <div style="font-size:1.8rem;font-weight:700;color:var(--amber)">1</div>
+                  <div style="color:var(--muted);font-size:.85rem">Pending</div>
+                </div>
+                <div style="text-align:center;padding:1rem;background:rgba(255,255,255,.5);border-radius:8px">
+                  <div style="font-size:1.8rem;font-weight:700;color:var(--red)">1</div>
+                  <div style="color:var(--muted);font-size:.85rem">Rejected</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-h">
+              <div class="card-t">Approval Messages</div>
+            </div>
+            <div class="card-body">
+              <div style="border-left:4px solid var(--green);padding:1rem;margin-bottom:1rem;background:rgba(26,107,74,.08);border-radius:4px">
+                <div style="font-weight:600;color:var(--green);margin-bottom:.5rem">✅ Request #REQ-2025-001 - Approved</div>
+                <div style="font-size:.9rem;color:var(--muted)">Your bank loan request has been approved! Amount: ₹5,00,000</div>
+                <div style="font-size:.8rem;color:var(--muted);margin-top:.5rem">Approved on Apr 25, 2025</div>
+              </div>
+
+              <div style="border-left:4px solid var(--amber);padding:1rem;margin-bottom:1rem;background:rgba(232,184,75,.08);border-radius:4px">
+                <div style="font-weight:600;color:var(--amber);margin-bottom:.5rem">⏳ Request #REQ-2025-002 - Under Review</div>
+                <div style="font-size:.9rem;color:var(--muted)">Your HR application is being processed by our team.</div>
+                <div style="font-size:.8rem;color:var(--muted);margin-top:.5rem">Submitted on Apr 24, 2025</div>
+              </div>
+
+              <div style="border-left:4px solid var(--red);padding:1rem;background:rgba(231,76,60,.08);border-radius:4px">
+                <div style="font-weight:600;color:var(--red);margin-bottom:.5rem">❌ Request #REQ-2025-003 - Rejected</div>
+                <div style="font-size:.9rem;color:var(--muted)">Unfortunately, your healthcare request was not approved. You can reapply.</div>
+                <div style="font-size:.8rem;color:var(--muted);margin-top:.5rem">Rejected on Apr 23, 2025</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-h">
+              <div class="card-t">Quick Actions</div>
+            </div>
+            <div class="card-body">
+              <button class="btn-p" onclick="showClientPage('new-request')" style="width:100%;margin-bottom:.5rem">
+                <span>➕ Create New Request</span>
+              </button>
+              <button class="btn-g" onclick="showClientPage('requests')" style="width:100%">
+                <span>📋 View All Requests</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- MY REQUESTS -->
+        <div class="panel" id="client-panel-requests">
+          <div class="pg-head">
+            <div class="pg-tag">Tracking</div>
+            <div class="pg-title">My Requests</div>
+          </div>
+          
+          <div class="card">
+            <div class="card-h">
+              <div class="card-t">All Requests</div>
+              <button class="btn-sm" onclick="showClientPage('new-request')">+ New Request</button>
+            </div>
+            <div class="tbl-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Request ID</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>#REQ-2025-001</td>
+                    <td>🏦 Bank Loan</td>
+                    <td>Personal Loan ₹5,00,000</td>
+                    <td><span class="pill pill-green">✓ Approved</span></td>
+                    <td>Apr 25, 2025</td>
+                    <td><button class="btn-sm" onclick="showClientPage('overview')">View</button></td>
+                  </tr>
+                  <tr>
+                    <td>#REQ-2025-002</td>
+                    <td>👨‍💼 HR</td>
+                    <td>Job Application - Developer</td>
+                    <td><span class="pill pill-amber">⏳ Pending</span></td>
+                    <td>Apr 24, 2025</td>
+                    <td><button class="btn-sm" onclick="showClientPage('overview')">View</button></td>
+                  </tr>
+                  <tr>
+                    <td>#REQ-2025-003</td>
+                    <td>🏥 Healthcare</td>
+                    <td>Specialist Referral</td>
+                    <td><span class="pill pill-red">✗ Rejected</span></td>
+                    <td>Apr 23, 2025</td>
+                    <td><button class="btn-sm" onclick="showClientPage('overview')">View</button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- NEW REQUEST -->
+        <div class="panel" id="client-panel-new-request">
+          <div class="pg-head">
+            <div class="pg-tag">Submit</div>
+            <div class="pg-title">Create New Request</div>
+          </div>
+
+          <div class="card">
+            <div class="card-h">
+              <div class="card-t">Request Details</div>
+            </div>
+            <div class="card-body">
+              <form onsubmit="submitClientRequest(event)">
+                <div class="fg">
+                  <label>Request Type</label>
+                  <select id="req-type" required onchange="updateRequestForm(this.value)">
+                    <option value="">Select Request Type</option>
+                    <option value="bank">Bank Loan Request</option>
+                    <option value="hr">HR Application</option>
+                    <option value="healthcare">Healthcare Request</option>
+                  </select>
+                </div>
+
+                <!-- BANK REQUEST FORM -->
+                <div id="bank-request-form" style="display:none">
+                  <div class="fg">
+                    <label>Loan Purpose</label>
+                    <select required>
+                      <option>Select Purpose</option>
+                      <option>Personal Loan</option>
+                      <option>Home Loan</option>
+                      <option>Car Loan</option>
+                      <option>Business Loan</option>
+                    </select>
+                  </div>
+                  <div class="frow">
+                    <div class="fi">
+                      <label>Loan Amount (₹)</label>
+                      <input type="number" placeholder="500000" required>
+                    </div>
+                    <div class="fi">
+                      <label>Loan Duration (months)</label>
+                      <input type="number" placeholder="60" required>
+                    </div>
+                  </div>
+                  <div class="frow">
+                    <div class="fi">
+                      <label>Monthly Income (₹)</label>
+                      <input type="number" placeholder="50000" required>
+                    </div>
+                    <div class="fi">
+                      <label>Credit Score</label>
+                      <input type="number" placeholder="750" required>
+                    </div>
+                  </div>
+                  <div class="fg">
+                    <label>Employment Type</label>
+                    <select required>
+                      <option>Salaried</option>
+                      <option>Self-Employed</option>
+                      <option>Business</option>
+                    </select>
+                  </div>
+                </div>
+
+                <!-- HR REQUEST FORM -->
+                <div id="hr-request-form" style="display:none">
+                  <div class="fg">
+                    <label>Position Applied</label>
+                    <select required>
+                      <option>Select Position</option>
+                      <option>Software Engineer</option>
+                      <option>Data Analyst</option>
+                      <option>Product Manager</option>
+                      <option>Designer</option>
+                      <option>Other</option>
+                    </select>
+                  </div>
+                  <div class="frow">
+                    <div class="fi">
+                      <label>Years of Experience</label>
+                      <input type="number" placeholder="5" required>
+                    </div>
+                    <div class="fi">
+                      <label>Current Salary (₹)</label>
+                      <input type="number" placeholder="800000" required>
+                    </div>
+                  </div>
+                  <div class="fg">
+                    <label>Education</label>
+                    <select required>
+                      <option>Bachelor's Degree</option>
+                      <option>Master's Degree</option>
+                      <option>PhD</option>
+                      <option>Diploma</option>
+                    </select>
+                  </div>
+                  <div class="fg">
+                    <label>Cover Letter / Summary</label>
+                    <textarea placeholder="Tell us about yourself..." rows="4" required></textarea>
+                  </div>
+                </div>
+
+                <!-- HEALTHCARE REQUEST FORM -->
+                <div id="healthcare-request-form" style="display:none">
+                  <div class="fg">
+                    <label>Service Required</label>
+                    <select required>
+                      <option>Select Service</option>
+                      <option>General Consultation</option>
+                      <option>Specialist Referral</option>
+                      <option>Lab Tests</option>
+                      <option>Emergency</option>
+                    </select>
+                  </div>
+                  <div class="frow">
+                    <div class="fi">
+                      <label>Age</label>
+                      <input type="number" placeholder="30" required>
+                    </div>
+                    <div class="fi">
+                      <label>Blood Type</label>
+                      <select required>
+                        <option>A+</option>
+                        <option>A-</option>
+                        <option>B+</option>
+                        <option>B-</option>
+                        <option>O+</option>
+                        <option>O-</option>
+                        <option>AB+</option>
+                        <option>AB-</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="fg">
+                    <label>Symptoms / Condition</label>
+                    <textarea placeholder="Describe your symptoms..." rows="4" required></textarea>
+                  </div>
+                  <div class="fg">
+                    <label>Severity Level</label>
+                    <select required>
+                      <option>Low</option>
+                      <option>Medium</option>
+                      <option>High</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="fg">
+                  <label>Additional Notes</label>
+                  <textarea placeholder="Any additional information..." rows="3"></textarea>
+                </div>
+
+                <div style="display:flex;gap:1rem">
+                  <button type="submit" class="btn-p" formnovalidate>
+                    <span>✓ Submit Request</span>
+                  </button>
+                  <button type="button" class="btn-g" onclick="showClientPage('overview')">
+                    <span>← Cancel</span>
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- MESSAGES -->
+        <div class="panel" id="client-panel-messages">
+          <div class="pg-head">
+            <div class="pg-tag">Communication</div>
+            <div class="pg-title">Messages</div>
+          </div>
+          <div class="card">
+            <div class="card-body">
+              <div style="padding:2rem;text-align:center;color:var(--muted)">
+                <div style="font-size:2rem;margin-bottom:1rem">💬</div>
+                <div>No messages yet. Your admin will contact you soon!</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ -->
+        <div class="panel" id="client-panel-faq">
+          <div class="pg-head">
+            <div class="pg-tag">Help</div>
+            <div class="pg-title">Frequently Asked Questions</div>
+          </div>
+          <div class="card">
+            <div style="padding:1.5rem;border-bottom:1px solid var(--border)">
+              <div style="font-weight:600;color:var(--ink);margin-bottom:.5rem">How long does approval take?</div>
+              <div style="color:var(--muted);font-size:.9rem">Usually 2-3 business days. We'll notify you via WhatsApp when there's an update.</div>
+            </div>
+            <div style="padding:1.5rem;border-bottom:1px solid var(--border)">
+              <div style="font-weight:600;color:var(--ink);margin-bottom:.5rem">Can I modify my request?</div>
+              <div style="color:var(--muted);font-size:.9rem">Yes, you can edit pending requests. Contact support for assistance.</div>
+            </div>
+            <div style="padding:1.5rem;border-bottom:1px solid var(--border)">
+              <div style="font-weight:600;color:var(--ink);margin-bottom:.5rem">What if my request is rejected?</div>
+              <div style="color:var(--muted);font-size:.9rem">You'll receive detailed feedback on why. You can reapply with better information.</div>
+            </div>
+            <div style="padding:1.5rem">
+              <div style="font-weight:600;color:var(--ink);margin-bottom:.5rem">How do I get support?</div>
+              <div style="color:var(--muted);font-size:.9rem">Visit the Contact Us section or call our support team.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CONTACT -->
+        <div class="panel" id="client-panel-contact">
+          <div class="pg-head">
+            <div class="pg-tag">Support</div>
+            <div class="pg-title">Contact Us</div>
+          </div>
+          <div class="card">
+            <div class="card-h">
+              <div class="card-t">Get in Touch</div>
+            </div>
+            <div class="card-body">
+              <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem;margin-bottom:2rem">
+                <div style="padding:1.5rem;background:var(--paper);border-radius:8px;border:1px solid var(--border)">
+                  <div style="font-size:1.5rem;margin-bottom:.5rem">📞</div>
+                  <div style="font-weight:600;margin-bottom:.3rem">Phone</div>
+                  <div style="color:var(--muted);font-size:.9rem">+91-1800-EQUIMIND</div>
+                </div>
+                <div style="padding:1.5rem;background:var(--paper);border-radius:8px;border:1px solid var(--border)">
+                  <div style="font-size:1.5rem;margin-bottom:.5rem">📧</div>
+                  <div style="font-weight:600;margin-bottom:.3rem">Email</div>
+                  <div style="color:var(--muted);font-size:.9rem">support@equimindai.com</div>
+                </div>
+                <div style="padding:1.5rem;background:var(--paper);border-radius:8px;border:1px solid var(--border)">
+                  <div style="font-size:1.5rem;margin-bottom:.5rem">💬</div>
+                  <div style="font-weight:600;margin-bottom:.3rem">WhatsApp</div>
+                  <div style="color:var(--muted);font-size:.9rem">+91-98765-43210</div>
+                </div>
+                <div style="padding:1.5rem;background:var(--paper);border-radius:8px;border:1px solid var(--border)">
+                  <div style="font-size:1.5rem;margin-bottom:.5rem">⏰</div>
+                  <div style="font-weight:600;margin-bottom:.3rem">Hours</div>
+                  <div style="color:var(--muted);font-size:.9rem">9 AM - 6 PM (Mon-Sat)</div>
+                </div>
+              </div>
+              <div>
+                <label style="font-weight:600;display:block;margin-bottom:.5rem">Send us a message:</label>
+                <textarea placeholder="Your message..." rows="4" style="width:100%;padding:.75rem;border:1px solid var(--border);border-radius:6px;font-family:inherit"></textarea>
+                <button class="btn-p" style="margin-top:1rem">📤 Send Message</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /content -->
+    </div><!-- /main -->
+  </div><!-- /client-dashboard -->
+
+    <script src="app.js"></script>
+
+</body>
+
+</html>
